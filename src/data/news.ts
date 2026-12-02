@@ -186,9 +186,9 @@ const ccsAnnouncement: NewsItem = {
   dateDetail: "Website announcement updated 13 October 2026. The actual acceptance-decision date is not independently verified.",
   location: "CCS 2026 · The Hague, Netherlands",
   tag: "Research acceptance",
-  title: "Auditable Uncertainty Control for Secure LLM Agents — ACM CCS 2026",
-  summary: "My sole-authored paper has been accepted to ACM CCS 2026, as reported by me. The conference takes place 15–19 November 2026 in The Hague.",
-  article: "I am pleased to share the acceptance of my sole-authored research paper, 'Auditable Uncertainty Control for Secure LLM Agents', for the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), held 15–19 November in The Hague, Netherlands. This work explores accountable uncertainty-driven control in secure LLM agent systems. Acceptance and solo authorship are reported by the author; the individual ACM Digital Library publication record and DOI are not yet available through the linked event page. This announcement will be updated with a publisher link when available.",
+  title: "Auditable Uncertainty Control for Secure LLM Agents — ACM CCS 2026 Doctoral Symposium",
+  summary: "My doctoral-symposium contribution was accepted and presented at ACM CCS 2026 in The Hague (15–19 November 2026); this was not a CCS main-track full research paper.",
+  article: "I presented the doctoral-symposium/dissertation-research contribution 'Auditable Uncertainty Control for Secure LLM Agents' at ACM CCS 2026 in The Hague, Netherlands (15–19 November 2026). This research explores accountable uncertainty-driven control in secure large-language-model agents. The contribution is part of the CCS doctoral symposium, not an ACM CCS main-track full research paper; an individual ACM Digital Library record or DOI is not claimed here.",
   link: "https://www.sigsac.org/ccs/CCS2026/",
   provenance: "Author-reported 2026 update",
 };
