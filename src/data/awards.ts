@@ -50,7 +50,7 @@ const legacyAwardsByYear: Record<AwardYear, ArchivedAward[]> = {
     {
       title: "Outstanding Reviewer Award – ECIR 2026",
       originalAssetName: "ecir2026.png",
-      link: "https://ecir2026.eu/",
+      link: "https://www.linkedin.com/posts/ecir-conf_ecir2026-informationretrieval-peerreview-activity-7444362977043955712-lpgj",
       issuedBy: "48th European Conference on Information Retrieval",
       location: "Delft, Netherlands 🇳🇱",
     },
@@ -64,8 +64,8 @@ const legacyAwardsByYear: Record<AwardYear, ArchivedAward[]> = {
     {
       title: "Bronze Prize – 2026 Alliance Students' Venture Forum",
       originalAssetName: "alliance2026.png",
-      link: "https://www.hankyung.com/",
-      issuedBy: "The Korea Economic Daily",
+      link: "https://www.asvf.or.kr/page/prize",
+      issuedBy: "Alliance Students' Venture Forum (The Korea Economic Daily / KT&G)",
       location: "Seoul, South Korea 🇰🇷",
     },
     {
@@ -78,14 +78,14 @@ const legacyAwardsByYear: Record<AwardYear, ArchivedAward[]> = {
     {
       title: "Community Choice Award – 18th APNG Camp",
       originalAssetName: "apng-community2026.png",
-      link: "https://apngcamp.asia/",
+      link: "https://apngcamp.asia/18/",
       issuedBy: "Asia Pacific Next Generation",
       location: "Tangerang, Indonesia 🇮🇩",
     },
     {
       title: "Certificate of Fellowship – 18th APNG Camp",
       originalAssetName: "apng-fellowship2026.png",
-      link: "https://apngcamp.asia/",
+      link: "https://apngcamp.asia/18/",
       issuedBy: "Asia Pacific Next Generation",
       location: "Tangerang, Indonesia 🇮🇩",
     },
@@ -151,7 +151,7 @@ const legacyAwardsByYear: Record<AwardYear, ArchivedAward[]> = {
     {
       title: "ASE 2025 Student Research Competition – Second Place",
       originalAssetName: "ase-src-second2025.png",
-      link: "https://conf.researchr.org/home/ase-2025",
+      link: "https://conf.researchr.org/details/ase-2025/ase-2025-student-research-competition/3/Understanding-Uncertainty-In-LLMs",
       issuedBy: "ACM Student Research Competition",
       location: "Seoul, South Korea 🇰🇷",
     },
@@ -179,14 +179,14 @@ const legacyAwardsByYear: Record<AwardYear, ArchivedAward[]> = {
     {
       title: "Excellent Paper Award – AUA Postgraduate Forum",
       originalAssetName: "aua-paper2025.png",
-      link: "https://www.tsinghua.edu.cn/en/",
+      link: "https://www.sigs.tsinghua.edu.cn/en/2026/0114/c1303a288207/page.psp",
       issuedBy: "Tsinghua SIGS / Asian Universities Alliance",
       location: "Shenzhen, China 🇨🇳",
     },
     {
       title: "Excellent Poster Award – AUA Postgraduate Forum",
       originalAssetName: "aua-poster2025.png",
-      link: "https://www.tsinghua.edu.cn/en/",
+      link: "https://www.sigs.tsinghua.edu.cn/en/2026/0114/c1303a288207/page.psp",
       issuedBy: "Tsinghua SIGS / Asian Universities Alliance",
       location: "Shenzhen, China 🇨🇳",
     },
