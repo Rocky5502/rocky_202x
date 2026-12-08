@@ -45,6 +45,28 @@ export const identity = {
 
 export const publications: Publication[] = [
   {
+    "title": "Know When Not to Answer: Calibrating AI for Selective Prediction",
+    "authors": "Chandan Kumar Sah",
+    "year": 2027,
+    "venue": "AAAI/EAAI 2027 — Model AI Assignments · Montréal, Canada",
+    "type": "Conference",
+    "topic": "Reliable AI",
+    "status": "Accepted — author-reported; proceedings forthcoming",
+    "linkKind": "venue",
+    "url": "https://aaai.org/conference/aaai/aaai-27/eaai-27-call/"
+  },
+  {
+    "title": "Imperfective Uncertainty in Large Language Models",
+    "authors": "Chandan Kumar Sah",
+    "year": 2027,
+    "venue": "IASEAI 2027 — Main Track · Paris, France",
+    "type": "Conference",
+    "topic": "Reliable AI",
+    "status": "Accepted — author-reported; proceedings forthcoming",
+    "linkKind": "venue",
+    "url": "https://www.iaseai.org/iaseai27"
+  },
+  {
     title: "Auditable Uncertainty Control for Secure LLM Agents",
     authors: "Chandan Kumar Sah",
     year: 2026,

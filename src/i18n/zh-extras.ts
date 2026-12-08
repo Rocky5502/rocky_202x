@@ -13,6 +13,7 @@ export const zhExtras: Record<string,string> = {
   "Original source": "原始来源",
   "Watch original video": "观看原始视频",
   "Acceptance reported by the author · ACM publication record forthcoming": "录用信息由作者报告，ACM 官方出版记录尚待发布",
+  "Acceptance reported by the author · Proceedings or presentation record forthcoming": "录用信息由作者报告，论文集或展示记录尚待发布",
   "Website announcement updated 13 October 2026. The actual acceptance-decision date is not independently verified.": "网页公告更新于 2026 年 10 月 13 日；具体录用决定日期尚未独立核实。",
   "All years": "全部年份",
   "Filter news by year": "按年份筛选动态",

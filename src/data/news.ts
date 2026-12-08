@@ -206,7 +206,58 @@ export function newsMonthKey(date: string): string {
   return match[2] + "-" + String(month).padStart(2, "0");
 }
 
-export const newsItems: NewsItem[] = [beihangCampusFeature, ccsAnnouncement,
+const recentAcceptances: NewsItem[] = [
+  {
+    "date": "Dec 2026",
+    "location": "EAAI-27 · Montréal, Canada",
+    "tag": "Research acceptance",
+    "title": "Know When Not to Answer: Calibrating AI for Selective Prediction",
+    "summary": "Accepted at the AAAI-27 Symposium on Educational Advances in Artificial Intelligence (EAAI), Model AI Assignments.",
+    "article": "My sole-authored educational contribution, Know When Not to Answer: Calibrating AI for Selective Prediction, has been accepted at EAAI-27, co-located with AAAI in Montréal. It focuses on teaching confidence calibration and selective prediction, including when an AI system should abstain rather than answer. I am grateful to the anonymous reviewers for their feedback.",
+    "links": [
+      {
+        "label": "Official symposium",
+        "url": "https://aaai.org/conference/aaai/aaai-27/eaai-27-call/"
+      }
+    ],
+    "provenance": "Author-reported 2026 update",
+    "dateDetail": "December 2026 website update; acceptance reported by the author."
+  },
+  {
+    "date": "Dec 2026",
+    "location": "IASEAI 2027 · Paris, France",
+    "tag": "Research acceptance",
+    "title": "Imperfective Uncertainty in Large Language Models",
+    "summary": "Accepted to the IASEAI 2027 main conference in Paris, France.",
+    "article": "My sole-authored work, Imperfective Uncertainty in Large Language Models, has been accepted to the IASEAI 2027 main track. The work continues my research on uncertainty and trustworthy language models. I look forward to discussing these questions with the safe and ethical AI research community in Paris.",
+    "links": [
+      {
+        "label": "Official conference",
+        "url": "https://www.iaseai.org/iaseai27"
+      }
+    ],
+    "provenance": "Author-reported 2026 update",
+    "dateDetail": "December 2026 website update; acceptance reported by the author."
+  },
+  {
+    "date": "Dec 2026",
+    "location": "ICSE 2027 · Dublin, Ireland",
+    "tag": "Research acceptance",
+    "title": "Accepted to the ICSE 2027 Doctoral Symposium",
+    "summary": "My doctoral research contribution has been accepted to the ICSE 2027 Doctoral Symposium in Dublin, Ireland.",
+    "article": "I am pleased to share that my doctoral research contribution has been accepted to the ICSE 2027 Doctoral Symposium. This opportunity connects my PhD research on uncertainty-aware and trustworthy AI for software engineering with the international software engineering community. This is a Doctoral Symposium acceptance, not a main Research Track paper.",
+    "links": [
+      {
+        "label": "Official doctoral symposium",
+        "url": "https://conf.researchr.org/track/icse-2027/icse-2027-doctoral-symposium"
+      }
+    ],
+    "provenance": "Author-reported 2026 update",
+    "dateDetail": "December 2026 website update; acceptance reported by the author."
+  }
+];
+
+export const newsItems: NewsItem[] = [...recentAcceptances, beihangCampusFeature, ccsAnnouncement,
   ...originalNewsItems.map(item => ({ ...item, provenance: "Original site archive" as const })),
 ].sort((a, b) => newsMonthKey(b.date).localeCompare(newsMonthKey(a.date)));
 

@@ -31,7 +31,7 @@ function NewsArchiveEntry({ item, expandedFromLink = false }: { item: NewsItem; 
       </div>
       <h3>{item.title}</h3>
       <p className="news-entry-summary">{item.summary}</p>
-      {isNew && <p className="news-corroboration">Acceptance reported by the author · ACM publication record forthcoming</p>}
+      {isNew && <p className="news-corroboration">Acceptance reported by the author · Proceedings or presentation record forthcoming</p>}
       <details className="news-story-details" open={expandedFromLink}>
         <summary>Read full story <ArrowRight size={15} aria-hidden="true" /></summary>
         <div className="news-story-body">

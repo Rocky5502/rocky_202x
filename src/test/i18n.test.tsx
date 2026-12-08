@@ -66,10 +66,10 @@ describe("professional Simplified Chinese localization", () => {
   });
 
   it("provides authored Chinese for all original news narratives and award titles", () => {
-    expect(newsItems).toHaveLength(12);
+    expect(newsItems).toHaveLength(15);
     expect(awardsArchive).toHaveLength(62);
-    expect(translateText(newsItems[0].title, "zh-CN")).toContain("北航校园");
-    expect(translateText(newsItems[0].article, "zh-CN")).toContain("人工智能探索者的成长之路");
+    expect(translateText(newsItems.find(item => item.tag === "Beihang campus feature")!.title, "zh-CN")).toContain("北航校园");
+    expect(translateText(newsItems.find(item => item.tag === "Beihang campus feature")!.article, "zh-CN")).toContain("人工智能探索者的成长之路");
     for (const story of newsItems) {
       expect(zhTranslations[story.title], story.title).toBeTruthy();
       expect(zhTranslations[story.summary], story.title + " summary").toBeTruthy();
