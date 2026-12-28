@@ -16,8 +16,9 @@ describe("October 22 academic profile completion", () => {
     const titles=rows.map(row=>row.querySelector("h3")?.textContent||"");
     expect(titles.some(t=>t.includes(avTitle))).toBe(true);
     expect(titles.slice(0, 4)).toEqual(publications.filter(p=>p.year===2027).map(p=>p.title));
-    expect(rows[5]).toHaveTextContent("arXiv:2503.06313");
-    expect(within(rows[3] as HTMLElement).getByRole("link",{name:new RegExp("Advancing Autonomous Vehicle Intelligence")})).toHaveAttribute("href","https://arxiv.org/abs/2503.06313");
+    const avRow = rows.find(row => row.querySelector("h3")?.textContent?.includes(avTitle));
+    expect(avRow).toHaveTextContent("arXiv:2503.06313");
+    expect(within(avRow as HTMLElement).getByRole("link",{name:new RegExp("Advancing Autonomous Vehicle Intelligence")})).toHaveAttribute("href","https://arxiv.org/abs/2503.06313");
     unmount();
   });
 
