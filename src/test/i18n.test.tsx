@@ -26,7 +26,7 @@ describe("professional Simplified Chinese localization", () => {
     expect(screen.getByText("ACM Transactions on Information Systems (TOIS)")).toBeInTheDocument();
     expect(screen.queryByText(/审稿会议、期刊及年份由研究者本人提供/)).not.toBeInTheDocument();
     expect(screen.getByText("ACM SIGSOFT — 软件工程专业委员会")).toBeInTheDocument();
-    expect(screen.getByText("2026年12月至今")).toBeInTheDocument();
+    expect(screen.getByText("ACM SIGSOFT — 软件工程专业委员会").closest("article")).toHaveTextContent("2026年12月至今");
     expect(document.querySelectorAll(".service-columns .review-venue-row")).toHaveLength(14);
     const tois = [...document.querySelectorAll(".review-venue-row")].find(row => row.textContent?.includes("(TOIS)"));
     expect(tois).toHaveTextContent("2026");

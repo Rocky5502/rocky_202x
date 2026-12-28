@@ -166,7 +166,7 @@ export function CVEducationPage() {
       <div className="cv-section-head"><div><p className="eyebrow">Further professional development</p><h2 id="cv-development-heading">Other short programmes</h2></div><Landmark size={22} strokeWidth={1.4} aria-hidden="true"/></div>
       {additionalLearning.map(item => <article className="cv-short-programme" key={item.name}>
         <div className="cv-short-year">{item.year}</div>
-        <div><h3>{item.name}</h3><p>{item.organization} · {item.location}</p><a href={item.eventUrl} target="_blank" rel="noopener noreferrer">Institution website <ArrowUpRight size={14} aria-hidden="true"/></a></div>
+        <div><h3>{item.name}</h3><p>{item.organization.replace(" (as stated in original archive)", "")} · {item.location}</p><a href={item.eventUrl} target="_blank" rel="noopener noreferrer">Institution website <ArrowUpRight size={14} aria-hidden="true"/></a></div>
       </article>)}
     </section>
   </div>;
@@ -205,7 +205,7 @@ export function CVLanguagesPage() {
     <section className="cv-section" aria-labelledby="cv-programming-heading">
       <div className="cv-section-head"><div><p className="eyebrow">Research computing</p><h2 id="cv-programming-heading">Programming languages</h2></div><Code2 size={22} strokeWidth={1.4} aria-hidden="true"/></div>
       <div className="cv-language-list">{programmingLanguages.map(lang =>
-        <div className="cv-language-item" key={lang.name}><span className="cv-lang-code" aria-hidden="true">⌘</span><strong>{lang.name}</strong><span>{lang.basis}</span></div>
+        <div className="cv-language-item" key={lang.name}><span className="cv-lang-code" aria-hidden="true">⌘</span><strong>{lang.name}</strong></div>
       )}</div>
     </section>
     <section className="cv-section" aria-labelledby="cv-languages-heading">
