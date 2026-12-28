@@ -18,7 +18,6 @@ function SourceLinks({ item }: { item: NewsItem }) {
 }
 
 function NewsArchiveEntry({ item, expandedFromLink = false }: { item: NewsItem; expandedFromLink?: boolean }) {
-  const isNew = item.tag === "Research acceptance" && item.provenance === "Author-reported 2026 update";
   return <article className="news-entry">
     <div className="news-date-column">
       <time dateTime={newsMonthKey(item.date)}>{item.date}</time>
@@ -31,7 +30,6 @@ function NewsArchiveEntry({ item, expandedFromLink = false }: { item: NewsItem; 
       </div>
       <h3>{item.title}</h3>
       <p className="news-entry-summary">{item.summary}</p>
-      {isNew && <p className="news-corroboration">Acceptance reported by the author · Proceedings or presentation record forthcoming</p>}
       <details className="news-story-details" open={expandedFromLink}>
         <summary>Read full story <ArrowRight size={15} aria-hidden="true" /></summary>
         <div className="news-story-body">
@@ -44,7 +42,7 @@ function NewsArchiveEntry({ item, expandedFromLink = false }: { item: NewsItem; 
             <figcaption>{item.image.caption}</figcaption>
           </figure>}
           <p>{item.article}</p>
-          {item.dateDetail && <p className="news-date-note">{item.dateDetail}</p>}
+          {item.dateDetail && item.tag !== "Research acceptance" && <p className="news-date-note">{item.dateDetail}</p>}
         </div>
       </details>
       <SourceLinks item={item} />

@@ -45,6 +45,7 @@ describe("restored historical news", () => {
     render(<MemoryRouter><NewsPage /></MemoryRouter>);
     expect(screen.getByRole("heading", { name: "News & milestones" })).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(16);
+    expect(screen.queryByText(/Acceptance reported by the author/)).not.toBeInTheDocument();
     expect(screen.getByText(/My sole-authored educational contribution/i)).toBeInTheDocument();
     const firstEntry = Array.from(document.querySelectorAll(".news-entry")).find(entry => entry.textContent?.includes("Featured in Beihang"));
     expect(firstEntry?.querySelector("details")).not.toHaveAttribute("open");

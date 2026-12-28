@@ -151,7 +151,7 @@ describe("reviewer venue logo and TOIS presentation", () => {
       expect(row.querySelector(".review-venue-years")?.textContent).toMatch(/202[56]/);
     }
     expect(document.querySelectorAll(".review-venue-mark-acm img")).toHaveLength(2);
-    expect(screen.getByText(/other venue badges are typographic abbreviations/)).toBeInTheDocument();
+    expect(screen.queryByText(/other venue badges are typographic abbreviations/)).not.toBeInTheDocument();
   });
 });
 
@@ -173,7 +173,8 @@ describe("academic service redesign", () => {
     expect(tois?.querySelector("a.review-venue-label")).toHaveAttribute("href","https://dl.acm.org/loi/tois");
     expect(tois?.querySelector("img")).toHaveAttribute("alt", "");
     expect([...journalRows].filter(row => row.querySelector(".review-venue-mark img"))).toHaveLength(2);
-    expect(screen.getByText(/manuscript figure above refers only to the Web of Science review record/)).toBeInTheDocument();
+    expect(screen.queryByText(/Reviewer venues and service years are researcher-provided/)).not.toBeInTheDocument();
+    expect(review).toHaveTextContent("Web of Science");
     expect(screen.getByText("AAAI/ACM AIES 2025")).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent("Review rounds reported in Web of Science");
     expect(document.body).not.toHaveTextContent("These researcher-supplied records may overlap");
@@ -183,21 +184,25 @@ describe("academic service redesign", () => {
     const serviceText = document.querySelector("main")?.textContent ?? "";
     expect(serviceText.indexOf("Memberships")).toBeLessThan(serviceText.indexOf("Reviewer roles"));
     const membershipCards = document.querySelectorAll(".membership-item");
-    expect(membershipCards).toHaveLength(3);
+    expect(membershipCards).toHaveLength(4);
     expect(membershipCards[0]).toHaveTextContent("Association for the Advancement of Artificial Intelligence");
     expect(membershipCards[0]).toHaveTextContent("Oct 2026 – Present");
     expect(membershipCards[1]).toHaveTextContent("International Association for Safe & Ethical AI");
     expect(membershipCards[2]).toHaveTextContent("Association for Computing Machinery");
+    expect(membershipCards[3]).toHaveTextContent("ACM SIGSOFT — Special Interest Group on Software Engineering");
+    expect(membershipCards[3]).toHaveTextContent("Dec 2026 – Present");
+    expect(membershipCards[3].querySelector(".membership-logo")).toHaveAttribute("href", "https://www.sigsoft.org/");
+    expect(membershipCards[3].querySelector("img")).toBeInTheDocument();
     expect(membershipCards[0].querySelector(".membership-wordmark")).toHaveTextContent("AAAI");
     expect(membershipCards[0].querySelector(".membership-logo")).toHaveAttribute("href","https://aaai.org/");
     const logos = document.querySelectorAll<HTMLImageElement>(".membership-logo img");
-    expect(logos).toHaveLength(2);
+    expect(logos).toHaveLength(3);
     expect(Array.from(logos).every(img=>{
       const src=img.getAttribute("src")??"";
       return src.includes("/associations/") || src.startsWith("data:image/svg+xml,") || src.startsWith("data:image/png;base64,");
     })).toBe(true);
     expect(Array.from(logos).every(img=>!img.src.includes("google.com"))).toBe(true);
-    expect(document.querySelectorAll(".membership-actions a")).toHaveLength(5);
+    expect(document.querySelectorAll(".membership-actions a")).toHaveLength(6);
     expect(membershipCards[0].querySelectorAll(".membership-actions a")).toHaveLength(1);
     expect(document.body).toHaveTextContent("Nov 2025 – Present");
     expect(document.body).toHaveTextContent("Jul 2024 – Present");

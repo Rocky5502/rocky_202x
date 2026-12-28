@@ -108,7 +108,6 @@ export default function CVPage() {
           <div className="cv-layer-bottom"><span>{item.stat}</span><ArrowRight size={18} aria-hidden="true"/></div>
         </Link>;
       })}</div>
-      <p className="cv-editor-note">The CV is intentionally layered. Education, skills, and languages have dedicated pages; Recognition and Projects link to their existing sections without duplicating their records.</p>
     </section>
 
     <section className="cv-section cv-overview-footer" aria-labelledby="cv-related-heading">
@@ -153,17 +152,14 @@ export function CVEducationPage() {
           <p className="cv-education-description">{entry.description}</p>
         </div>
       </article>)}</div>
-      <p className="cv-editor-note">University degrees are listed without dates. The PhD remains in progress; degree titles and institutions are based on the original academic portfolio.</p>
     </section>
 
     <section className="cv-section" aria-labelledby="cv-schools-heading">
       <div className="cv-section-head"><div><p className="eyebrow">International academic development</p><h2 id="cv-schools-heading">Summer & winter schools</h2></div><School size={23} strokeWidth={1.35} aria-hidden="true"/></div>
-      <p className="cv-section-intro">Restored from my earlier website’s certificates and recognition archive. The linked organizer pages establish each programme, while individual participation or awards are retained as historical researcher-provided records.</p>
       {schoolYears.map(year => <div className="cv-schools-year" key={year}>
         <h3 className="cv-schools-year-heading">{year}<span>{researchSchools.filter(s=>s.year===year).length} programmes</span></h3>
         <div className="cv-schools-grid">{researchSchools.filter(item=>item.year===year).map(item => <SchoolCard key={item.name} item={item}/>)}</div>
       </div>)}
-      <p className="cv-editor-note">The Terahertz Summer School entry comes from an archived oral-presentation award, not a course-completion certificate. No school qualifies as an additional university degree, and archived certificate images are not fabricated or replaced.</p>
     </section>
 
     <section className="cv-section cv-short-programmes" aria-labelledby="cv-development-heading">
@@ -172,7 +168,6 @@ export function CVEducationPage() {
         <div className="cv-short-year">{item.year}</div>
         <div><h3>{item.name}</h3><p>{item.organization} · {item.location}</p><a href={item.eventUrl} target="_blank" rel="noopener noreferrer">Institution website <ArrowUpRight size={14} aria-hidden="true"/></a></div>
       </article>)}
-      <p className="cv-editor-note">The historical Oxford/UNESCO record is presented as professional learning, not as an Oxford degree, formal university appointment, or independently verified qualification.</p>
     </section>
   </div>;
 }
@@ -197,7 +192,6 @@ export function CVSkillsPage() {
     <CVSectionNav active="/cv/skills"/>
     <section className="cv-section" aria-labelledby="cv-skills-heading">
       <div className="cv-section-head"><div><p className="eyebrow">Methods, tooling & systems</p><h2 id="cv-skills-heading">10 research & engineering competencies</h2></div><BrainCircuit size={22} strokeWidth={1.35} aria-hidden="true"/></div>
-      <p className="cv-section-intro">These links show code or planned experimental tooling, not a claim that every configured model, dataset, or GPU experiment has been successfully executed.</p>
       <div className="cv-skills-grid">{researchSkills.map(skill => <SkillCard skill={skill} key={skill.id}/>)}</div>
     </section>
   </div>;
@@ -206,21 +200,19 @@ export function CVSkillsPage() {
 export function CVLanguagesPage() {
   return <div className="content-wrap interior-page cv-page cv-languages-page">
     <CVHeader section="Languages" title="Programming & languages"
-      subtitle="A practical overview of computing languages and international communication, without invented proficiency labels."/>
+      subtitle="Computing languages and international communication."/>
     <CVSectionNav active="/cv/languages"/>
     <section className="cv-section" aria-labelledby="cv-programming-heading">
       <div className="cv-section-head"><div><p className="eyebrow">Research computing</p><h2 id="cv-programming-heading">Programming languages</h2></div><Code2 size={22} strokeWidth={1.4} aria-hidden="true"/></div>
       <div className="cv-language-list">{programmingLanguages.map(lang =>
         <div className="cv-language-item" key={lang.name}><span className="cv-lang-code" aria-hidden="true">⌘</span><strong>{lang.name}</strong><span>{lang.basis}</span></div>
       )}</div>
-      <p className="cv-editor-note">Python and TypeScript are visible in public code. Java, C++, C and R are researcher-listed; formal skills assessment has not been performed.</p>
     </section>
     <section className="cv-section" aria-labelledby="cv-languages-heading">
       <div className="cv-section-head"><div><p className="eyebrow">International communication</p><h2 id="cv-languages-heading">Spoken languages</h2></div><Languages size={23} strokeWidth={1.35} aria-hidden="true"/></div>
       <div className="cv-spoken-list">{spokenLanguages.map((lang,i) =>
         <span className="cv-spoken-item" key={lang}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{lang}</span>
       )}</div>
-      <p className="cv-editor-note">Researcher-reported communication languages; no CEFR rating, native-fluency label or language certification is claimed.</p>
     </section>
   </div>;
 }

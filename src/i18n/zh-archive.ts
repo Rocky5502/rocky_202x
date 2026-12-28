@@ -19,6 +19,8 @@ export const zhArchive: Record<string,string> = {
   "Educational contribution": "教学成果",
   "Doctoral symposium contribution": "博士生论坛成果",
   "Student research contribution": "学生研究成果",
+  "Accepted — final record pending": "已录用 — 正式记录尚待发布",
+  "Presented": "已展示",
   "Accepted — author-reported; final record pending": "已录用 — 作者报告；正式记录尚待发布",
   "Presented — author-reported; final record pending": "已展示 — 作者报告；正式记录尚待发布",
   "EAAI-27 · Montréal, Canada": "EAAI-27 · 加拿大蒙特利尔",

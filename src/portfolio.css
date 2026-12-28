@@ -2399,3 +2399,7 @@ html[lang="zh-CN"] .award-archive-card h3 { overflow-wrap: anywhere; }
   .portfolio-shell a.review-venue-label { font-size: 11px; line-height: 1.55; gap: 9px; }
   .review-venue-years { font-size: 9px; padding-inline: 5px; }
 }
+
+/* The horizontal SIGSOFT wordmark uses the full logo tile without distortion. */
+.membership-logo-sigsoft { padding:3px; }
+.membership-logo-sigsoft img { width:50px; height:50px; object-fit:contain; }

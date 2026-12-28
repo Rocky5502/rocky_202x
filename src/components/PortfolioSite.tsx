@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Check, Clipb
 import portrait from "@/assets/portrait.jpg";
 import iaseaiLogo from "@/assets/associations/iaseai.png";
 import acmLogo from "@/assets/associations/acm.svg";
+import sigsoftLogo from "@/assets/associations/sigsoft.png";
 import {
   identity, publications, researchAreas, academicService, reviewVenueDetails, conferenceRankings, rankingSources,
   selectedTalks, type Publication,
@@ -50,7 +51,7 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
   },
   "/publications": {
     title: "Publications | Chandan Kumar Sah",
-    description: "Verified academic publications, preprints and forthcoming research, with source links and carefully scoped conference rankings.",
+    description: "Academic publications, preprints and forthcoming research, with source links and venue rankings.",
   },
   "/research": {
     title: "Research Directions | Chandan Kumar Sah",
@@ -247,7 +248,7 @@ function PublicationRow({ publication, index }: { publication: Publication; inde
     <div className="publication-body">
       <div className="metadata-line"><span>{publication.contribution ?? (publication.type === "Conference" || publication.type === "Workshop" ? "Academic paper" : publication.type === "Journal" ? "Journal article" : publication.type)}</span><span className="meta-dot" />{publication.venue}</div>
       <h3>{publication.linkKind === "venue" ? publication.title : <a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title}<ArrowUpRight className="title-arrow" size={16} aria-hidden="true" /></a>}</h3>
-      {publication.status && <p className="acceptance-status">{publication.status} · <ExternalLink href={publication.url}>Conference website</ExternalLink></p>}
+      {publication.status && <p className="acceptance-status">{publication.status.startsWith("Presented") ? "Presented" : "Accepted — final record pending"} · <ExternalLink href={publication.url}>Conference website</ExternalLink></p>}
       <p className="author-line">{publication.authors}</p>
       {publication.rankingVenue && publication.rankingScope && <div className="rank-line" aria-label="Conference venue ranking">
         <span className="rank-label">{publication.rankingScope === "host-only" ? "Host venue" : "Venue"}</span>
@@ -319,7 +320,6 @@ function ProjectsPage() {
       <p>Selected research directions under active development. Code, manuscripts, and internal experiments are not publicly available through this page.</p>
       <div className="public-project-grid">{ongoingVisible.map(project => <OngoingProjectCard project={project} key={project.name} />)}</div>
     </section>}
-    <p className="editorial-note">A public repository does not imply scientific validation or publication. Private research previews describe questions under investigation, not confirmed findings, accepted papers, or released software. No private repository links are exposed.</p>
   </div>;
 }
 
@@ -484,7 +484,6 @@ function PublicationsPage() {
         No ranking is inferred for unlisted venues.</p>
       <div className="ranking-sources"><ExternalLink href={rankingSources.ccf}>CCF official list (2026)</ExternalLink><ExternalLink href={rankingSources.icore}>ICORE conference database (2026)</ExternalLink></div>
     </aside>
-    <p className="editorial-note">Publisher records and publication categories are preserved separately from the concise venue labels. Preprints and book chapters are clearly identified, and no unconfirmed acceptance or paper-level ranking is implied.</p>
   </div>;
 }
 
@@ -502,7 +501,6 @@ function ResearchPage() {
     })}</div>
     <div className="spaced-section"><SectionTitle eyebrow="Implementation" title="From questions to reproducible code" destination="/projects" destinationLabel="Browse GitHub projects" /></div>
     <div className="public-project-grid home-project-grid">{publicProjects.filter(p => p.featured).map(project => <ProjectCard key={project.repo} project={project} compact />)}</div>
-    <p className="editorial-note">The public code is curated separately from the publication record. Research-in-progress is not represented as an accepted paper.</p>
   </div>;
 }
 
@@ -539,8 +537,8 @@ function ServicePage() {
       <SectionTitle eyebrow="Professional associations" title="Memberships" />
       <div className="membership-grid">
         {academicService.memberships.map(m=><article className="membership-item" key={m.abbreviation}>
-          <a href={m.website} target="_blank" rel="noopener noreferrer" className="membership-logo" aria-label={m.abbreviation+" organization website"}>
-            {m.abbreviation === "AAAI" ? <span className="membership-wordmark" aria-hidden="true">AAAI</span> : <img src={m.abbreviation === "IASEAI" ? iaseaiLogo : acmLogo} alt="" width="48" height="48" loading="lazy" decoding="async" />}
+          <a href={m.website} target="_blank" rel="noopener noreferrer" className={`membership-logo${m.abbreviation === "SIGSOFT" ? " membership-logo-sigsoft" : ""}`} aria-label={m.abbreviation+" organization website"}>
+            {m.abbreviation === "AAAI" ? <span className="membership-wordmark" aria-hidden="true">AAAI</span> : <img src={m.abbreviation === "SIGSOFT" ? sigsoftLogo : m.abbreviation === "IASEAI" ? iaseaiLogo : acmLogo} alt="" width="48" height="48" loading="lazy" decoding="async" />}
           </a>
           <div className="membership-content">
             <p className="membership-role">{m.role} <span aria-hidden="true">·</span> {m.since}</p>
@@ -554,14 +552,12 @@ function ServicePage() {
       <SectionTitle eyebrow="Scholarly peer review" title="Reviewer roles" />
       <p className="service-intro">Reviewing across artificial intelligence, software engineering, computer vision, and information retrieval.</p>
       <div className="review-evidence review-evidence-compact" aria-label="Peer review activity">
-        <div><span className="review-value">{academicService.reviewRecord.distinctManuscripts}</span><span className="review-term">Distinct manuscripts reviewed</span></div>
+        <div><span className="review-value">{academicService.reviewRecord.distinctManuscripts}</span><span className="review-term">Distinct manuscripts reviewed (Web of Science)</span></div>
       </div>
       <div className="service-columns">
         <div><h3>Conferences</h3><ReviewerVenueList names={academicService.conferences}/></div>
         <div><h3>Journals</h3><ReviewerVenueList names={academicService.journals}/></div>
       </div>
-      <p className="review-venue-note">Reviewer venues and service years are researcher-provided. Linked websites identify the venues; the manuscript figure above refers only to the Web of Science review record.</p>
-      <p className="review-venue-mark-note">ACM journal rows use the ACM association mark; other venue badges are typographic abbreviations, not official conference or journal logos.</p>
     </section>
     <section className="service-section section-divider">
       <SectionTitle eyebrow="Volunteer engagement" title="Community involvement" />

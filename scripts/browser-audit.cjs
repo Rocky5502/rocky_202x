@@ -196,6 +196,14 @@ async function auditA11y(page, route) {
     ok(await toisRow.locator("a.review-venue-label .review-venue-mark-acm img").count() === 1, "Official ACM association mark is clickable with TOIS");
     ok(await page.locator(".review-venue-mark-acm img").count() === 2, "Only ACM journals use the locally stored ACM association mark");
     ok(await page.locator(".review-venue-row a.review-venue-label .review-venue-mark").count() === 14, "All 14 reviewer venue badges are included in accessible official-site links");
+    ok(await page.locator(".membership-item").count() === 4, "Four professional memberships are displayed");
+    const sigsoft = page.locator(".membership-item").filter({hasText:"ACM SIGSOFT"});
+    ok(await sigsoft.count() === 1 && (await sigsoft.innerText()).includes("Dec 2026 – Present"), "SIGSOFT membership with December 2026 start date");
+    ok(await sigsoft.locator(".membership-logo").getAttribute("href") === "https://www.sigsoft.org/", "SIGSOFT links to official site");
+    await sigsoft.locator("img").scrollIntoViewIfNeeded();
+    await sigsoft.locator("img").evaluate(img => img.decode());
+    ok(await sigsoft.locator("img").evaluate(img => img.naturalWidth > 0), "Locally stored SIGSOFT logo loads");
+    ok(await page.locator(".review-venue-note, .review-venue-mark-note").count() === 0, "Unnecessary reviewer disclaimers are absent");
     await page.screenshot({path:path.join(directory, "reviewer-roles-desktop.png"),fullPage:true});
     await page.goto(url("/cv/education"), {waitUntil: "domcontentloaded"});
     // Hash-only route transitions retain the previously clicked link’s focus.

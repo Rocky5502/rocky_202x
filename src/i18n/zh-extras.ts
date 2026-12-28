@@ -105,6 +105,7 @@ export const zhExtras: Record<string,string> = {
   "Beihang International Graduate Student Union": "北京航空航天大学国际研究生会",
   "International academic community engagement and student outreach.": "国际学术社区参与及学生交流服务。",
   "Graduate student leadership and academic community activities.": "研究生组织领导与学术社区活动。",
+  "Volunteer service supporting the 2026 IASEAI conference, Paris, France.": "为法国巴黎 2026 年 IASEAI 会议提供志愿服务。",
   "Volunteer service supporting the 2026 IASEAI conference in Paris. Role reported by the researcher.": "为 2026 年巴黎 IASEAI 会议提供志愿服务；具体角色由研究者自述。",
   "40th IEEE/ACM International Conference on Automated Software Engineering.": "第 40 届 IEEE/ACM 自动化软件工程国际会议。",
   "Current position": "当前身份",

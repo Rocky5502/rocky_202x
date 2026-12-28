@@ -226,6 +226,7 @@ export const zhContent: Record<string,string> = {
   "Spoken languages": "交流语言",
   "International communication": "国际交流",
   "Python and TypeScript are visible in public code. Java, C++, C and R are researcher-listed; formal skills assessment has not been performed.": "Python 和 TypeScript 可在公开代码中得到印证；Java、C++、C 和 R 为研究者提供的信息，尚未开展正式技能评估。",
+  "Computing languages and international communication.": "编程语言与国际交流语言。",
   "Researcher-reported communication languages; no CEFR rating, native-fluency label or language certification is claimed.": "以下交流语言由研究者提供，不宣称任何 CEFR 等级、母语熟练度或语言认证。",
   "Public research repositories": "公开科研代码仓库",
   "Public website source": "公开网站源码",
