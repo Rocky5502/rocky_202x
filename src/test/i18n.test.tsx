@@ -66,7 +66,7 @@ describe("professional Simplified Chinese localization", () => {
   });
 
   it("provides authored Chinese for all original news narratives and award titles", () => {
-    expect(newsItems).toHaveLength(15);
+    expect(newsItems).toHaveLength(16);
     expect(awardsArchive).toHaveLength(62);
     expect(translateText(newsItems.find(item => item.tag === "Beihang campus feature")!.title, "zh-CN")).toContain("北航校园");
     expect(translateText(newsItems.find(item => item.tag === "Beihang campus feature")!.article, "zh-CN")).toContain("人工智能探索者的成长之路");
@@ -129,7 +129,7 @@ describe("professional Simplified Chinese localization", () => {
     const record = document.querySelector(".portrait-research-record");
     expect(record).not.toBeNull();
     expect(record).toHaveAttribute("href", "/publications");
-    expect(record).toHaveTextContent("14+");
+    expect(record).toHaveTextContent("18+");
     expect(record).toHaveTextContent("科研成果");
     expect(record).not.toHaveTextContent("预印本");
     expect(record?.querySelector("small")).toBeNull();

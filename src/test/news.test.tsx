@@ -5,10 +5,10 @@ import { NewsPage, NewsPreview } from "@/components/NewsComponents";
 import { newsItems, newsMonthKey, newsYears } from "@/data/news";
 
 describe("restored historical news", () => {
-  it("preserves historical stories, three 2027 acceptances, CCS and the Beihang spotlight", () => {
-    expect(newsItems).toHaveLength(15);
+  it("preserves historical stories, four 2027 acceptances, CCS and the Beihang spotlight", () => {
+    expect(newsItems).toHaveLength(16);
     expect(newsItems.filter(item => item.provenance === "Original site archive")).toHaveLength(10);
-    expect(newsItems.filter(item => item.provenance === "Author-reported 2026 update")).toHaveLength(4);
+    expect(newsItems.filter(item => item.provenance === "Author-reported 2026 update")).toHaveLength(5);
     expect(newsItems.filter(item => item.provenance === "Photograph supplied by researcher")).toHaveLength(1);
     expect(newsItems.find(item => item.tag === "Beihang campus feature")!.title).toContain("Beihang");
     expect(newsItems.find(item => item.tag === "Beihang campus feature")!.image?.filename).toBe("beihang-ai-explorer-oct-2026.webp");
@@ -44,7 +44,7 @@ describe("restored historical news", () => {
   it("renders all dated entries and filters the original archive by year", () => {
     render(<MemoryRouter><NewsPage /></MemoryRouter>);
     expect(screen.getByRole("heading", { name: "News & milestones" })).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(15);
+    expect(screen.getAllByRole("article")).toHaveLength(16);
     expect(screen.getByText(/My sole-authored educational contribution/i)).toBeInTheDocument();
     const firstEntry = Array.from(document.querySelectorAll(".news-entry")).find(entry => entry.textContent?.includes("Featured in Beihang"));
     expect(firstEntry?.querySelector("details")).not.toHaveAttribute("open");
@@ -52,12 +52,12 @@ describe("restored historical news", () => {
     expect(firstEntry?.querySelector("a[aria-label='View original full-resolution Beihang exhibition photograph']")).toHaveAttribute(
       "href", "/assets/beihang-ai-explorer-oct-2026-original.jpg"
     );
-    expect(screen.getAllByText("Read full story")).toHaveLength(15);
+    expect(screen.getAllByText("Read full story")).toHaveLength(16);
     fireEvent.click(screen.getByRole("button", { name: "2025" }));
     expect(screen.getAllByRole("article")).toHaveLength(3);
     expect(screen.queryByText(/My sole-authored educational contribution/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "All years" }));
-    expect(screen.getAllByRole("article")).toHaveLength(15);
+    expect(screen.getAllByRole("article")).toHaveLength(16);
   });
 
   it("opens the full campus story and its large photo from a shareable news deep link", () => {
@@ -73,9 +73,13 @@ describe("restored historical news", () => {
     expect(first?.querySelector(".news-feature-photo")).toHaveTextContent("Beihang University campus display · October 2026");
   });
 
-  it("shows the three newest announcements on the homepage, with full archive link", () => {
+  it("shows the four newest announcements on the homepage, with full archive link", () => {
     render(<MemoryRouter><NewsPreview /></MemoryRouter>);
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getAllByRole("article")).toHaveLength(4);
+    for (const story of newsItems.slice(0, 4)) {
+      expect(screen.getByRole("heading", { name: story.title })).toBeInTheDocument();
+    }
+    expect(newsItems.slice(0, 4).every(item => item.date === "Dec 2026" && item.tag === "Research acceptance")).toBe(true);
     expect(screen.getByRole("heading", { name: "News & announcements" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /All news & archive/ })).toHaveAttribute("href", "/news");
   });

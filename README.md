@@ -28,7 +28,7 @@ Designed for readers of research papers, potential collaborators, hiring committ
 | `/#/cv/education` | Three university degrees, four original summer/winter schools, and separate short programmes |
 | `/#/cv/skills` | Ten public-evidence-linked AI and software engineering research competencies |
 | `/#/cv/languages` | Programming languages and self-reported spoken languages |
-| `/#/news` | Full chronological archive of the original 10 news stories plus author-reported ACM CCS 2026 acceptance |
+| `/#/news` | Chronological archive of 16 stories, including four author-reported 2027 acceptances, the CCS 2026 doctoral symposium and Beihang campus feature |
 | `/#/connect` | Visiting research, fellowships, research-oriented roles and optional individual research support |
 
 Hash routes are intentional because GitHub Pages does not rewrite deep route URLs to `index.html`.
@@ -137,6 +137,10 @@ All **62 original entries** were recovered from the owner's [pre-redesign `Award
 **Important provenance:** This is a self-authored historical archive, not independent verification of every entry. The majority of certificate images mentioned by the old code were never committed to GitHub. The historic repository contains only `public/awards/ase2025.png`; the other image paths are missing. The redesigned page therefore uses small category icons, not broken images, substitute stock photos, or fabricated certificates. All original image filenames remain in the data for later restoration.
 
 The private-free, mobile-responsive page supports year tabs, category filtering, title/issuer/place search, and meaningful empty-state recovery. `src/test/awards.test.tsx` enforces archive count and the click-through-only Recognition layout. Legacy and direct links to awards are supported by the router and `public/404.html`.
+
+## December 2026 research announcements
+
+The homepage shows all four 2027 accepted contributions (EAAI Model AI Assignment, IASEAI main conference, ICSE Doctoral Symposium, ICSE ACM Student Research Competition) in a responsive two-column news preview and in Recent publications. The full Publications archive now contains 18 research records, retaining every earlier entry. The English and Simplified Chinese versions preserve exact publication titles, with special tracks and author-reported acceptance clearly labelled. Final publisher/assignment archive records are pending; see [the provenance ledger](docs/BIBLIOGRAPHY_PROVENANCE.md).
 
 ## Historical news archive
 

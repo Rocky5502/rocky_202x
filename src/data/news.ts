@@ -211,9 +211,9 @@ const recentAcceptances: NewsItem[] = [
     "date": "Dec 2026",
     "location": "EAAI-27 · Montréal, Canada",
     "tag": "Research acceptance",
-    "title": "Know When Not to Answer: Calibrating AI for Selective Prediction",
-    "summary": "Accepted at the AAAI-27 Symposium on Educational Advances in Artificial Intelligence (EAAI), Model AI Assignments.",
-    "article": "My sole-authored educational contribution, Know When Not to Answer: Calibrating AI for Selective Prediction, has been accepted at EAAI-27, co-located with AAAI in Montréal. It focuses on teaching confidence calibration and selective prediction, including when an AI system should abstain rather than answer. I am grateful to the anonymous reviewers for their feedback.",
+    "title": "Know When Not to Answer: Calibrating AI for Selective Prediction — EAAI-27",
+    "summary": "Accepted to EAAI-27 (co-located with AAAI-27), Model AI Assignments special track, in Montréal, Canada.",
+    "article": "My sole-authored educational contribution, Know When Not to Answer: Calibrating AI for Selective Prediction, has been accepted at EAAI-27, co-located with AAAI in Montréal. It focuses on teaching confidence calibration and selective prediction, including when an AI system should abstain rather than answer. This is a Model AI Assignment; presentation and inclusion in the public assignment archive remain pending.",
     "links": [
       {
         "label": "Official symposium",
@@ -227,9 +227,9 @@ const recentAcceptances: NewsItem[] = [
     "date": "Dec 2026",
     "location": "IASEAI 2027 · Paris, France",
     "tag": "Research acceptance",
-    "title": "Imperfective Uncertainty in Large Language Models",
-    "summary": "Accepted to the IASEAI 2027 main conference in Paris, France.",
-    "article": "My sole-authored work, Imperfective Uncertainty in Large Language Models, has been accepted to the IASEAI 2027 main track. The work continues my research on uncertainty and trustworthy language models. I look forward to discussing these questions with the safe and ethical AI research community in Paris.",
+    "title": "Imperfective Uncertainty in Large Language Models — IASEAI 2027",
+    "summary": "Accepted to the IASEAI 2027 main conference at UNESCO House in Paris, France.",
+    "article": "My research, Imperfective Uncertainty in Large Language Models, has been accepted to the IASEAI 2027 main conference. The work continues my research on uncertainty and trustworthy language models. I look forward to discussing these questions with the safe and ethical AI research community in Paris.",
     "links": [
       {
         "label": "Official conference",
@@ -243,13 +243,29 @@ const recentAcceptances: NewsItem[] = [
     "date": "Dec 2026",
     "location": "ICSE 2027 · Dublin, Ireland",
     "tag": "Research acceptance",
-    "title": "Accepted to the ICSE 2027 Doctoral Symposium",
-    "summary": "My doctoral research contribution has been accepted to the ICSE 2027 Doctoral Symposium in Dublin, Ireland.",
-    "article": "I am pleased to share that my doctoral research contribution has been accepted to the ICSE 2027 Doctoral Symposium. This opportunity connects my PhD research on uncertainty-aware and trustworthy AI for software engineering with the international software engineering community. This is a Doctoral Symposium acceptance, not a main Research Track paper.",
+    "title": "Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning, Retrieval, and Verification in Software Agents — ICSE 2027 DS",
+    "summary": "Accepted to the ICSE 2027 Doctoral Symposium in Dublin, Ireland.",
+    "article": "My doctoral research contribution, Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning, Retrieval, and Verification in Software Agents, has been accepted to the ICSE 2027 Doctoral Symposium. It brings together my PhD research on uncertainty-aware decision-making, retrieval, and verification for reliable software agents. This is a Doctoral Symposium contribution, not a main Research Track paper.",
     "links": [
       {
         "label": "Official doctoral symposium",
         "url": "https://conf.researchr.org/track/icse-2027/icse-2027-doctoral-symposium"
+      }
+    ],
+    "provenance": "Author-reported 2026 update",
+    "dateDetail": "December 2026 website update; acceptance reported by the author."
+  },
+  {
+    "date": "Dec 2026",
+    "location": "ICSE 2027 · Dublin, Ireland",
+    "tag": "Research acceptance",
+    "title": "Knowing When AI Should Defer — ICSE 2027 SRC",
+    "summary": "Accepted to the ACM Student Research Competition (graduate category) at ICSE 2027 in Dublin, Ireland.",
+    "article": "My student research contribution, Knowing When AI Should Defer, has been accepted to the ACM Student Research Competition at ICSE 2027 in the graduate category. The research investigates when AI systems should defer instead of proceeding with uncertain decisions. This acceptance is for participation in the competition; no competition result or award is claimed.",
+    "links": [
+      {
+        "label": "Official student research competition",
+        "url": "https://conf.researchr.org/track/icse-2027/icse-2027-src"
       }
     ],
     "provenance": "Author-reported 2026 update",

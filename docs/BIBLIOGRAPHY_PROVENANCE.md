@@ -17,6 +17,19 @@ This is a research website, not an automated citation scraper. **Never import a 
 
 **Important disambiguation:** A PerFairX arXiv record can carry different metadata than the final CVF workshop proceedings. The website cites the **published CVF version**, therefore the CVF publisher byline is authoritative for that entry.
 
+## December 2026 — accepted 2027 contributions
+
+The four author-reported acceptances are listed as forthcoming contributions, not as already published papers. Official event/track links verify the track identity, not the researcher-specific decision or final publication metadata.
+
+| Contribution | Track | Source |
+| --- | --- | --- |
+| Know When Not to Answer: Calibrating AI for Selective Prediction | EAAI-27, Model AI Assignments; educational contribution | [Official symposium](https://aaai.org/conference/aaai/aaai-27/eaai-27-call/) |
+| Imperfective Uncertainty in Large Language Models | IASEAI 2027, main conference | [Official conference](https://www.iaseai.org/iaseai27) |
+| Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning, Retrieval, and Verification in Software Agents | ICSE 2027 Doctoral Symposium | [Official symposium](https://conf.researchr.org/track/icse-2027/icse-2027-doctoral-symposium) |
+| Knowing When AI Should Defer | ICSE 2027 ACM Student Research Competition, graduate category (acceptance to participate, not a prize) | [Official competition](https://conf.researchr.org/track/icse-2027/icse-2027-src) |
+
+Titles and authorship reflect the researcher's application and acceptance records, not independently verified publisher records. The IASEAI byline remains unchanged until an authorship change is approved. The EAAI assignment's presentation and archive inclusion are pending. All 2027 records use official event URLs, without invented DOIs or main-conference rankings. The earlier CCS 2026 contribution is described as presented, on the author's report, at the doctoral symposium.
+
 ## Records needing later publisher follow-up
 
 - **Auditable Uncertainty Control for Secure LLM Agents** — CCS 2026: conference acceptance and sole authorship **reported by the researcher**. Do not publish a made-up DOI or ACM proceedings URL. Once available, replace the event link with the ACM Digital Library paper record, verify the author and exact track, and update the status.

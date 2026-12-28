@@ -9,13 +9,14 @@ Object.defineProperty(window,"scrollTo",{configurable:true,writable:true,value:v
 const avTitle="Advancing Autonomous Vehicle Intelligence: Deep Learning and Multimodal LLM for Traffic Sign Recognition and Robust Lane Detection";
 
 describe("October 22 academic profile completion", () => {
-  it("highlights four real academic records, including the autonomous-vehicle paper, on the homepage", () => {
+  it("highlights four 2027 acceptances, CCS and the autonomous-vehicle paper, on the homepage", () => {
     const {unmount}=render(<MemoryRouter initialEntries={["/"]}><PortfolioSite /></MemoryRouter>);
     const rows=Array.from(document.querySelectorAll(".publication-list .publication-row"));
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(6);
     const titles=rows.map(row=>row.querySelector("h3")?.textContent||"");
     expect(titles.some(t=>t.includes(avTitle))).toBe(true);
-    expect(rows[3]).toHaveTextContent("arXiv:2503.06313");
+    expect(titles.slice(0, 4)).toEqual(publications.filter(p=>p.year===2027).map(p=>p.title));
+    expect(rows[5]).toHaveTextContent("arXiv:2503.06313");
     expect(within(rows[3] as HTMLElement).getByRole("link",{name:new RegExp("Advancing Autonomous Vehicle Intelligence")})).toHaveAttribute("href","https://arxiv.org/abs/2503.06313");
     unmount();
   });

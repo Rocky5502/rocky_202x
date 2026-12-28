@@ -14,7 +14,9 @@ export type Publication = {
   url: string;
   /** Link to event rather than individual paper when proceedings are not yet online. */
   linkKind?: "venue";
-  status?: "Accepted — author-reported; proceedings forthcoming";
+  status?: "Accepted — author-reported; final record pending" | "Presented — author-reported; final record pending";
+  /** Labels for distinct types of conference contributions. */
+  contribution?: "Educational contribution" | "Doctoral symposium contribution" | "Student research contribution";
   /** Rank is for the named venue, never automatically for workshops or special tracks. */
   rankingVenue?: "ASE" | "ICCV" | "CVPR" | "CSEET" | "CCS";
   rankingScope?: "main" | "host-only";
@@ -49,9 +51,10 @@ export const publications: Publication[] = [
     "authors": "Chandan Kumar Sah",
     "year": 2027,
     "venue": "AAAI/EAAI 2027 — Model AI Assignments · Montréal, Canada",
+    "contribution": "Educational contribution",
     "type": "Conference",
     "topic": "Reliable AI",
-    "status": "Accepted — author-reported; proceedings forthcoming",
+    "status": "Accepted — author-reported; final record pending",
     "linkKind": "venue",
     "url": "https://aaai.org/conference/aaai/aaai-27/eaai-27-call/"
   },
@@ -62,18 +65,43 @@ export const publications: Publication[] = [
     "venue": "IASEAI 2027 — Main Track · Paris, France",
     "type": "Conference",
     "topic": "Reliable AI",
-    "status": "Accepted — author-reported; proceedings forthcoming",
+    "status": "Accepted — author-reported; final record pending",
     "linkKind": "venue",
     "url": "https://www.iaseai.org/iaseai27"
+  },
+  {
+    "title": "Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning, Retrieval, and Verification in Software Agents",
+    "authors": "Chandan Kumar Sah",
+    "year": 2027,
+    "venue": "ICSE 2027 — Doctoral Symposium · Dublin, Ireland",
+    "type": "Conference",
+    "contribution": "Doctoral symposium contribution",
+    "topic": "AI for SE",
+    "status": "Accepted — author-reported; final record pending",
+    "linkKind": "venue",
+    "url": "https://conf.researchr.org/track/icse-2027/icse-2027-doctoral-symposium"
+  },
+  {
+    "title": "Knowing When AI Should Defer",
+    "authors": "Chandan Kumar Sah",
+    "year": 2027,
+    "venue": "ICSE 2027 — ACM Student Research Competition (Graduate) · Dublin, Ireland",
+    "type": "Conference",
+    "contribution": "Student research contribution",
+    "topic": "AI for SE",
+    "status": "Accepted — author-reported; final record pending",
+    "linkKind": "venue",
+    "url": "https://conf.researchr.org/track/icse-2027/icse-2027-src"
   },
   {
     title: "Auditable Uncertainty Control for Secure LLM Agents",
     authors: "Chandan Kumar Sah",
     year: 2026,
-    venue: "ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), 15–19 November, The Hague, Netherlands",
+    venue: "ACM CCS 2026 — Doctoral Symposium · The Hague, Netherlands",
+    contribution: "Doctoral symposium contribution",
     type: "Conference",
     topic: "Reliable AI",
-    status: "Accepted — author-reported; proceedings forthcoming",
+    status: "Presented — author-reported; final record pending",
     linkKind: "venue",
     rankingVenue: "CCS",
     rankingScope: "host-only",

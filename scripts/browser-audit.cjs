@@ -137,9 +137,9 @@ async function auditA11y(page, route) {
     ok(await page.getByText(/Originally from Nepal 🇳🇵 and based in China since April 2018/).count() === 1, "Homepage introduces researcher's background in formal third person without repeating name");
     ok(!(await page.locator(".hero-description").innerText()).includes("Chandan Kumar Sah"), "Name appears in H1, not redundantly in the introduction");
     ok(await page.getByText("Advancing reliable AI through uncertainty, evidence, and verification.").count() === 1, "Homepage has new research-led headline");
-    ok((await page.locator(".portrait-research-number").innerText()).trim() === "14+", "Research record presents the supported 14+ scholarly-work count");
+    ok((await page.locator(".portrait-research-number").innerText()).trim() === "18+", "Research record presents the supported 18+ scholarly-work count");
     ok(await page.locator(".portrait-research-record").getAttribute("href") === "#/publications", "Research-output summary links to source-backed publication records");
-    ok((await page.locator(".portrait-research-record").innerText()).includes("14+"), "Research highlight displays 14+ catalogued works");
+    ok((await page.locator(".portrait-research-record").innerText()).includes("18+"), "Research highlight displays 18+ catalogued works");
     ok((await page.locator(".portrait-research-record").innerText()).includes("Research works"), "Research highlight uses a concise academically careful label");
     ok(await page.locator(".portrait-research-record small").count() === 0, "Portrait research highlight has no publication-type caption");
     ok(await page.locator(".portrait-highlight-list li").count() === 6, "Portrait displays six compact academic highlights");
@@ -149,7 +149,12 @@ async function auditA11y(page, route) {
     ok(await page.locator(".portrait-highlight-list sup").count() === 0, "Portrait honors show no ECIR dagger markers");
     ok(await page.locator(".portrait-highlights-note").count() === 0, "No ECIR verification footnote appears under portrait");
     ok(await page.getByRole("link",{name:"Recognition details"}).getAttribute("href") === "#/recognition", "Portrait highlights link to existing Recognition page");
-    ok(await page.locator(".publication-list .publication-row").count() === 4, "Homepage features four records including autonomous-vehicle preprint");
+    ok(await page.locator(".publication-list .publication-row").count() === 6, "Homepage features four 2027 acceptances, CCS and the autonomous-vehicle preprint");
+    ok(await page.locator(".news-preview-card").count() === 4, "All four recent acceptance announcements are visible on the homepage");
+    for (const title of ["Know When Not to Answer", "Imperfective Uncertainty", "Beyond Self-Knowledge", "Knowing When AI Should Defer"]) {
+      ok((await page.locator(".news-preview-grid").innerText()).includes(title), "Homepage announcement: " + title);
+      ok((await page.locator(".publication-list").innerText()).includes(title), "Homepage publication: " + title);
+    }
     ok((await page.locator(".publication-list").innerText()).includes("Advancing Autonomous Vehicle Intelligence"), "Autonomous-vehicle paper is visible among featured publications");
     ok((await page.locator(".supervisor-profile-green").innerText()).includes("Assistant Professor"), "Xiaoli Lian's owner-updated title is Assistant Professor");
         const beihangSpotlight = page.locator(".home-campus-feature");
@@ -252,8 +257,8 @@ async function auditA11y(page, route) {
     await auditA11y(page, "awards");
 
     await page.goto(url("/news"), {waitUntil: "domcontentloaded"});
-    ok(await page.locator(".news-entry").count() === 15, "News retains historical items and includes three new acceptances");
-    ok((await page.locator(".news-entry h3").first().innerText()).includes("Beihang"), "October 2026 Beihang feature appears first in news archive");
+    ok(await page.locator(".news-entry").count() === 16, "News retains historical items and includes all four 2027 acceptances");
+    ok((await page.locator(".news-entry h3").first().innerText()).includes("Know When Not to Answer"), "December 2026 acceptance announcements precede October feature");
     ok(await page.locator(".news-feature-photo img").count() === 1, "News retains one campus photo, inside story details");
     ok(!(await page.locator(".news-entry").filter({hasText:"Featured in Beihang"}).first().locator(".news-feature-photo img").isVisible()), "News photograph stays hidden until Read full story is opened");
     await page.locator(".news-entry").filter({hasText:"Featured in Beihang"}).first().locator("details.news-story-details > summary").click();
@@ -408,12 +413,13 @@ async function auditA11y(page, route) {
     ok((await page.locator(".ongoing-project-card").first().innerText()).includes("私人研究 · 代码暂不公开"), "Private code status translated into Mandarin without promise of publication");
     ok((await page.locator(".project-overview").innerText()).includes("项研究预览"), "Filtered private-research count localized in Mandarin");
     await page.goto(url("/news"), {waitUntil: "domcontentloaded"});
-    ok(await page.locator(".news-entry").count() === 12, "All twelve news items remain in the Chinese version");
-    ok((await page.locator(".news-entry h3").first().textContent()).includes("北航校园"), "New Beihang story headline translated into Mandarin");
-    await page.locator(".news-story-details summary").first().click();
-    ok(await page.locator(".news-entry").filter({hasText:"Featured in Beihang"}).first().locator(".news-feature-photo img").isVisible(), "Chinese Read full story opens exhibition photograph");
-    ok((await page.locator(".news-entry").filter({hasText:"Featured in Beihang"}).first().locator(".news-feature-photo figcaption").innerText()).includes("北京航空航天大学校园展板"), "Chinese exhibition photo caption is localized");
-    ok((await page.locator(".news-story-body p").first().textContent()).includes("人工智能探索者"), "Full October Beihang feature has natural Mandarin translation");
+    ok(await page.locator(".news-entry").count() === 16, "All sixteen news items appear in Chinese and include the four new announcements");
+    ok((await page.locator(".news-entry h3").first().textContent()).includes("获 EAAI-27 录用"), "Latest acceptance headline translated into Mandarin");
+    const campusStoryZh = page.locator(".news-entry").filter({hasText:"北航校园"}).first();
+    await campusStoryZh.locator(".news-story-details summary").click();
+    ok(await campusStoryZh.locator(".news-feature-photo img").isVisible(), "Chinese Read full story opens exhibition photograph");
+    ok((await campusStoryZh.locator(".news-feature-photo figcaption").innerText()).includes("北京航空航天大学校园展板"), "Chinese exhibition photo caption is localized");
+    ok((await campusStoryZh.locator(".news-story-body p").first().textContent()).includes("人工智能探索者"), "Full October Beihang feature has natural Mandarin translation");
 
     await page.goto(url("/awards"), {waitUntil: "domcontentloaded"});
     ok(await page.locator(".award-archive-card").count() === 62, "All 62 awards survive Mandarin localization");

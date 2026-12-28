@@ -78,6 +78,28 @@ describe("public academic record", () => {
 });
 
 describe("authenticated identity and reported service", () => {
+  it("lists all four distinct 2027 accepted contributions without main-track rank inflation", () => {
+    const accepted = publications.filter(p => p.year === 2027);
+    expect(accepted).toHaveLength(4);
+    expect(accepted.map(p => p.title)).toEqual([
+      "Know When Not to Answer: Calibrating AI for Selective Prediction",
+      "Imperfective Uncertainty in Large Language Models",
+      "Beyond Self-Knowledge: Propagating Uncertainty Across Reasoning, Retrieval, and Verification in Software Agents",
+      "Knowing When AI Should Defer",
+    ]);
+    for (const p of accepted) {
+      expect(p.status).toContain("Accepted — author-reported");
+      expect(p.authors).toBe("Chandan Kumar Sah");
+      expect(p.linkKind).toBe("venue");
+      expect(p.rankingVenue).toBeUndefined();
+    }
+    expect(accepted[0].contribution).toBe("Educational contribution");
+    expect(accepted[1].venue).toContain("Main Track");
+    expect(accepted[2].contribution).toBe("Doctoral symposium contribution");
+    expect(accepted[3].contribution).toBe("Student research contribution");
+    expect(accepted[3].venue).toContain("Graduate");
+  });
+
   it("keeps author-reported acceptance distinct from public publication evidence", () => {
     const ccs = publications.find(p => p.title === "Auditable Uncertainty Control for Secure LLM Agents");
     expect(ccs).toBeDefined();

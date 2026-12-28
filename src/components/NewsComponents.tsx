@@ -53,7 +53,7 @@ function NewsArchiveEntry({ item, expandedFromLink = false }: { item: NewsItem; 
 }
 
 export function NewsPreview() {
-  const latest = newsItems.slice(0, 3);
+  const latest = newsItems.slice(0, 4);
   return <section className="content-wrap page-section section-divider" aria-labelledby="home-news-heading">
     <div className="section-title-row">
       <div><p className="eyebrow">Milestones & research updates</p><h2 id="home-news-heading">News & announcements</h2></div>

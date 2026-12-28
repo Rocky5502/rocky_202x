@@ -245,7 +245,7 @@ function PublicationRow({ publication, index }: { publication: Publication; inde
   return <article className="publication-row">
     <span className="publication-year">{publication.year}{typeof index === "number" && <span className="publication-index"> / {String(index + 1).padStart(2, "0")}</span>}</span>
     <div className="publication-body">
-      <div className="metadata-line"><span>{publication.type === "Conference" || publication.type === "Workshop" ? "Academic paper" : publication.type === "Journal" ? "Journal article" : publication.type}</span><span className="meta-dot" />{publication.venue}</div>
+      <div className="metadata-line"><span>{publication.contribution ?? (publication.type === "Conference" || publication.type === "Workshop" ? "Academic paper" : publication.type === "Journal" ? "Journal article" : publication.type)}</span><span className="meta-dot" />{publication.venue}</div>
       <h3>{publication.linkKind === "venue" ? publication.title : <a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.title}<ArrowUpRight className="title-arrow" size={16} aria-hidden="true" /></a>}</h3>
       {publication.status && <p className="acceptance-status">{publication.status} · <ExternalLink href={publication.url}>Conference website</ExternalLink></p>}
       <p className="author-line">{publication.authors}</p>
@@ -326,7 +326,7 @@ function ProjectsPage() {
 function Home() {
   const { language } = useLanguage();
   const featured = publications.filter((paper, index) =>
-    index < 3 || paper.url === "https://arxiv.org/abs/2503.06313"
+    index < 5 || paper.url === "https://arxiv.org/abs/2503.06313"
   );
   return <>
     <section className="home-hero content-wrap">

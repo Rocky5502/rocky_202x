@@ -950,7 +950,7 @@ body { margin: 0; }
 /* News archive — restored from the previous site, without neon or modal overlays. */
 .news-preview-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .news-preview-card {
@@ -960,7 +960,7 @@ body { margin: 0; }
   padding: clamp(23px, 2.4vw, 29px);
   display: flex;
   flex-direction: column;
-  min-height: 350px;
+  min-height: 280px;
 }
 .news-preview-top {
   display: flex;
