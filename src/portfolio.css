@@ -2403,3 +2403,12 @@ html[lang="zh-CN"] .award-archive-card h3 { overflow-wrap: anywhere; }
 /* The horizontal SIGSOFT wordmark uses the full logo tile without distortion. */
 .membership-logo-sigsoft { padding:3px; }
 .membership-logo-sigsoft img { width:50px; height:50px; object-fit:contain; }
+
+/* Three native-language options for the short homepage introduction. */
+.hero-biography { max-width:580px; }
+.hero-description[lang="ne"] { font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif; line-height:1.9; }
+.hero-bio-languages { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:12px; }
+.hero-bio-languages button { cursor:pointer; min-height:36px; padding:6px 12px; border:1px solid transparent; border-radius:5px; background:transparent; color:var(--portfolio-muted); font:inherit; font-size:12px; line-height:1.4; }
+.hero-bio-languages button[aria-pressed="true"] { border-color:var(--portfolio-rule); background:var(--portfolio-soft); color:var(--portfolio-ink); font-weight:650; }
+.hero-bio-languages button:hover { color:var(--portfolio-accent); border-color:var(--portfolio-rule); }
+@media (max-width:600px) { .hero-bio-languages button { min-height:44px; } }

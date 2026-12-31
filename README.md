@@ -267,3 +267,7 @@ The site is hosted as a Vite project on GitHub Pages with `base: "/rocky_202x/"`
 **This website represents Chandan Kumar Sah (Rocky 文浩), ORCID [0009-0002-4017-7970](https://orcid.org/0009-0002-4017-7970) only.** Do not import publications by name matching alone; verify authorship, affiliation, and the owner's ORCID before adding any record. Academic reviewer appointments may not be independently public; do not disclose confidential review assignments or imply PC membership based on peer review. Distinctions are a selected set copied from the earlier public portfolio and should be confirmed with certificates if the exact award wording is important.
 
 Changes to the `main` branch trigger both verification checks and GitHub Pages deployment. Public code and site content are maintained in the same repository.
+
+### December 31, 2026 — trilingual homepage introduction
+
+The homepage hero now presents a concise English, Nepali and Simplified Chinese introduction, with a local language selector that defaults to the overall site language. The bio includes the owner's stated international representation of Nepal and Beihang University across more than ten countries. The main website navigation remains English/Simplified Chinese, and the original biography's timeline remains in the historical documentation.

@@ -323,6 +323,35 @@ function ProjectsPage() {
   </div>;
 }
 
+// The introduction has its own three-language control; the rest of the site
+// continues to use its established English/Simplified Chinese localization.
+const homepageBiographies = {
+  en: "A Nepalese 🇳🇵 PhD scholar at Beihang University and Chinese Government Scholarship recipient, he researches trustworthy AI, LLM uncertainty and software engineering. He has represented Nepal and Beihang at academic conferences and research events in over 10 countries.",
+  ne: "नेपाली 🇳🇵 विद्यावारिधि शोधार्थी तथा चिनियाँ सरकारी छात्रवृत्ति प्राप्तकर्ता, उनी बेइहाङ विश्वविद्यालयमा विश्वसनीय कृत्रिम बुद्धिमत्ता, ठूला भाषा मोडेलको अनिश्चितता र सफ्टवेयर इन्जिनियरिङबारे अनुसन्धान गर्छन्। उनले १० भन्दा बढी देशका शैक्षिक सम्मेलन र अनुसन्धान कार्यक्रममा नेपाल तथा बेइहाङ विश्वविद्यालयको प्रतिनिधित्व गरेका छन्।",
+  "zh-CN": "来自尼泊尔 🇳🇵，现为北京航空航天大学博士研究生、中国政府奖学金获得者，专注于可信人工智能、大语言模型不确定性与软件工程研究。曾代表尼泊尔和北航在十多个国家参加学术会议与科研交流活动。",
+} as const;
+
+type BiographyLanguage = keyof typeof homepageBiographies;
+const biographyLanguages: { value: BiographyLanguage; label: string }[] = [
+  { value: "en", label: "English" },
+  { value: "ne", label: "नेपाली" },
+  { value: "zh-CN", label: "中文" },
+];
+
+function HeroBiography({ defaultLanguage }: { defaultLanguage: "en" | "zh-CN" }) {
+  const [bioLanguage, setBioLanguage] = useState<BiographyLanguage>(defaultLanguage);
+  return <div className="hero-biography" data-no-translate>
+    <p className="hero-description" id="hero-introduction" lang={bioLanguage} aria-live="polite">
+      {homepageBiographies[bioLanguage]}
+    </p>
+    <div className="hero-bio-languages" role="group" aria-label={defaultLanguage === "zh-CN" ? "个人简介语言" : "Introduction language"}>
+      {biographyLanguages.map(option => <button type="button" key={option.value}
+        lang={option.value} aria-pressed={bioLanguage === option.value}
+        aria-controls="hero-introduction" onClick={() => setBioLanguage(option.value)}>{option.label}</button>)}
+    </div>
+  </div>;
+}
+
 function Home() {
   const { language } = useLanguage();
   const featured = publications.filter((paper, index) =>
@@ -334,7 +363,7 @@ function Home() {
         <p className="eyebrow">PhD Researcher · Software Engineering & AI</p>
         <h1>Chandan Kumar Sah<span className="hero-also">Rocky 文浩</span></h1>
         <p className="hero-lead">Advancing reliable AI through uncertainty, evidence, and verification.</p>
-        <p className="hero-description">Originally from Nepal 🇳🇵 and based in China since April 2018, he is a Chinese Government Scholarship recipient and doctoral researcher at Beihang University in Beijing. His research examines uncertainty in language models, reliable AI for software engineering, and trustworthy intelligent systems.</p>
+        <HeroBiography key={language} defaultLanguage={language}/>
         <Link className="availability-inline" to="/connect"><span className="availability-dot" aria-hidden="true" />Open to research collaborations, visiting opportunities and fellowships <ArrowRight size={14} aria-hidden="true" /></Link>
         <div className="hero-actions">
           <Link className="primary-action" to="/publications">Explore publications <ArrowRight size={16} /></Link>

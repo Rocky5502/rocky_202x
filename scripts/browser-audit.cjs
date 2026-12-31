@@ -134,7 +134,15 @@ async function auditA11y(page, route) {
     ok(await primaryNavigation.getByRole("link").count() === 8, "Top navigation contains eight entries including the new Notes article");
     ok(await primaryNavigation.getByRole("link", {name: "Recognition", exact: true}).count() === 0, "Recognition does not appear in the top desktop navigation");
     ok(await primaryNavigation.getByRole("link", {name: "Projects", exact: true}).count() === 0, "Projects does not appear in the top desktop navigation");
-    ok(await page.getByText(/Originally from Nepal 🇳🇵 and based in China since April 2018/).count() === 1, "Homepage introduces researcher's background in formal third person without repeating name");
+    ok(await page.getByText(/A Nepalese 🇳🇵 PhD scholar at Beihang University/).count() === 1, "Homepage introduces the researcher with academic and international experience");
+    const intro = page.locator(".hero-description");
+    ok((await intro.innerText()).includes("over 10 countries"), "English biography includes international academic representation");
+    await page.getByRole("group", {name:"Introduction language"}).getByRole("button", {name:"नेपाली"}).click();
+    ok(await intro.getAttribute("lang") === "ne" && (await intro.innerText()).includes("१० भन्दा बढी देश"), "Nepali biography displays from its local language control");
+    await page.getByRole("group", {name:"Introduction language"}).getByRole("button", {name:"中文"}).click();
+    ok(await intro.getAttribute("lang") === "zh-CN" && (await intro.innerText()).includes("十多个国家"), "Chinese biography displays independently of navigation locale");
+    await page.getByRole("group", {name:"Introduction language"}).getByRole("button", {name:"English"}).click();
+    ok(await intro.getAttribute("lang") === "en", "Biography returns to English without navigating");
     ok(!(await page.locator(".hero-description").innerText()).includes("Chandan Kumar Sah"), "Name appears in H1, not redundantly in the introduction");
     ok(await page.getByText("Advancing reliable AI through uncertainty, evidence, and verification.").count() === 1, "Homepage has new research-led headline");
     ok((await page.locator(".portrait-research-number").innerText()).trim() === "18+", "Research record presents the supported 18+ scholarly-work count");
@@ -379,7 +387,7 @@ async function auditA11y(page, route) {
       chineseSupervisorCards[0].role === "教授" && chineseSupervisorCards[1].role === "助理研究员" &&
       await page.locator(".home-supervision a, .home-supervision [role='link'], .home-supervision button").count() === 0,
       "Chinese supervisor cards retain roles and names without any clickable faculty profile links");
-    ok(await page.getByText(/来自尼泊尔 🇳🇵，自2018年4月起在中国学习和生活/).count() === 1, "Mandarin homepage uses formal name-free third-person biography");
+    ok(await page.getByText(/来自尼泊尔 🇳🇵，现为北京航空航天大学博士研究生/).count() === 1, "Mandarin homepage uses formal name-free third-person biography");
     ok(!(await page.locator(".hero-description").innerText()).includes("Chandan Kumar Sah"), "Mandarin biography does not redundantly repeat the H1 name");
     ok((await page.locator(".portrait-research-record").innerText()).includes("科研成果"), "Research works highlight has authored Mandarin translation");
     ok(!(await page.locator(".portrait-research-record").innerText()).includes("预印本"), "Mandarin portrait highlight stays concise and does not list publication categories");

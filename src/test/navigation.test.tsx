@@ -84,8 +84,8 @@ describe("academic introduction and Web of Science ResearcherID", () => {
 
   it("presents the short Nepal and Chinese Government Scholarship introduction", () => {
     render(<MemoryRouter initialEntries={["/"]}><PortfolioSite /></MemoryRouter>);
-    expect(screen.getByText(/Originally from Nepal 🇳🇵 and based in China since April 2018/)).toBeInTheDocument();
-    expect(screen.getByText(/His research examines uncertainty in language models/)).toBeInTheDocument();
+    expect(screen.getByText(/A Nepalese 🇳🇵 PhD scholar at Beihang University and Chinese Government Scholarship recipient/)).toBeInTheDocument();
+    expect(screen.getByText(/represented Nepal and Beihang at academic conferences and research events in over 10 countries/)).toBeInTheDocument();
     expect(document.querySelector(".hero-description")).not.toHaveTextContent("Chandan Kumar Sah");
     expect(screen.getByText("Advancing reliable AI through uncertainty, evidence, and verification.")).toBeInTheDocument();
     const record = document.querySelector(".portrait-research-record");

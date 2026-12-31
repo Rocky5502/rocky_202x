@@ -122,10 +122,31 @@ describe("professional Simplified Chinese localization", () => {
     expect(within(section!).getByText("Beihang University · School of Computer Science and Engineering · Institute of Software Engineering · Beijing, China")).toBeInTheDocument();
   });
 
+  it("offers three biography languages without changing the overall website locale", async () => {
+    renderAt("/");
+    const group = screen.getByRole("group", { name: "Introduction language" });
+    const bio = document.querySelector(".hero-description");
+    expect(bio).toHaveAttribute("lang", "en");
+    expect(bio).toHaveTextContent("over 10 countries");
+    expect(within(group).getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(within(group).getByRole("button", { name: "नेपाली" }));
+    expect(bio).toHaveAttribute("lang", "ne");
+    expect(bio).toHaveTextContent("१० भन्दा बढी देश");
+    expect(document.documentElement.lang).toBe("en");
+    fireEvent.click(within(group).getByRole("button", { name: "中文" }));
+    expect(bio).toHaveAttribute("lang", "zh-CN");
+    expect(bio).toHaveTextContent("十多个国家");
+    fireEvent.click(within(group).getByRole("button", { name: "English" }));
+    expect(bio).toHaveTextContent("over 10 countries");
+    fireEvent.click(screen.getByRole("button", { name: "Switch website to Simplified Chinese" }));
+    await waitFor(() => expect(document.querySelector(".hero-description")).toHaveAttribute("lang", "zh-CN"));
+    expect(document.querySelector(".hero-description")).toHaveTextContent("十多个国家");
+  });
+
   it("translates Nepal scholarship biography and the Web of Science link without changing its target", async () => {
     const { unmount } = renderAt("/");
     fireEvent.click(screen.getByRole("button", { name: "Switch website to Simplified Chinese" }));
-    await waitFor(() => expect(screen.getByText(/来自尼泊尔 🇳🇵，自2018年4月起在中国学习和生活/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/来自尼泊尔 🇳🇵，现为北京航空航天大学博士研究生/)).toBeInTheDocument());
     expect(document.querySelector(".hero-description")).not.toHaveTextContent("Chandan Kumar Sah");
     expect(screen.getByText("以不确定性分析、证据与核验推动可信人工智能研究。")).toBeInTheDocument();
     const record = document.querySelector(".portrait-research-record");
