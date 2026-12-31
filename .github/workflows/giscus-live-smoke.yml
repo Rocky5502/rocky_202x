@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - uses: oven-sh/setup-bun@v2
         if: github.event_name == 'push'
         with:
@@ -26,7 +29,7 @@ jobs:
       - name: Build candidate with production Content Security Policy
         if: github.event_name == 'push'
         run: |
-          bun install --frozen-lockfile
+          bun install --ignore-scripts --frozen-lockfile
           bun run build
           node scripts/harden-dist.cjs
           node scripts/security-audit.cjs

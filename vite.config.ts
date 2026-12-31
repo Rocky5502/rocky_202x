@@ -8,7 +8,8 @@ export default defineConfig(({ mode }) => ({
   base: "/rocky_202x/",
 
   server: {
-    host: "::",
+    // Do not expose the development server to the local network by default.
+    host: "127.0.0.1",
     port: 8080,
     hmr: {
       overlay: false,

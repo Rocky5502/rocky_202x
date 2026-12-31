@@ -13,15 +13,18 @@ permissions:
   contents: read
 
 jobs:
-  production-advisories:
+  dependency-advisories:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - name: Resolve the actual Bun production dependencies
+      - name: Resolve the actual Bun locked dependencies
         run: bun install --ignore-scripts --frozen-lockfile
-      - name: Fail on published high/critical production dependency advisories
-        run: bun audit --prod --audit-level=high
+      - name: Fail on published high/critical dependency advisories
+        run: bun audit --audit-level=high
