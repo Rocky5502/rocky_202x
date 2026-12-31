@@ -7,5 +7,7 @@ import PortfolioSite from "@/components/PortfolioSite";
  * /rocky_202x/#/publications works for direct links and refreshes.
  */
 export default function App() {
-  return <HashRouter><PortfolioSite /></HashRouter>;
+  // Preserve immediate hash navigation for this static, synchronous portfolio.
+  // Router v7 otherwise defers route commits, exposing stale page content.
+  return <HashRouter useTransitions={false}><PortfolioSite /></HashRouter>;
 }
